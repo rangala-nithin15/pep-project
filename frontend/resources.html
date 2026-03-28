@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="navbar">
+  <h2>st.josephs</h2>
+
+  <div class="nav-links">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="resources.html">Resources</a>
+    <a href="confidence.html">Confidence</a>
+    <a href="chat.html">Chat</a>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+<h2>Resources</h2>
+
+<div class="container">
+  <div id="files"></div>
+</div>
+
+<script>
+const API = "http://localhost:5000/api";
+
+async function loadFiles() {
+  const res = await fetch(API + "/files");
+  const files = await res.json();
+
+  let html = "";
+
+  files.forEach(f => {
+    html += `
+      <div class="card">
+        <h3>${f.title}</h3>
+        <a href="http://localhost:5000/uploads/${f.fileUrl}" download>
+          Download
+        </a>
+      </div>
+    `;
+  });
+
+  document.getElementById("files").innerHTML = html;
+}
+
+loadFiles();
+</script>
+
+</body>
+</html>

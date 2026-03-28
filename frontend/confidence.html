@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="navbar">
+  <h2>st.josephs</h2>
+
+  <div class="nav-links">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="resources.html">Resources</a>
+    <a href="confidence.html">Confidence</a>
+    <a href="chat.html">Chat</a>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+<div class="container">
+<textarea id="text"></textarea><br>
+<button onclick="post()">Post</button>
+
+<div id="posts"></div>
+</div>
+
+<script>
+const API = "http://localhost:5000/api";
+
+async function post() {
+  await fetch(API + "/posts", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ text: text.value })
+  });
+
+  load();
+}
+
+async function load() {
+  const res = await fetch(API + "/posts");
+  const data = await res.json();
+
+  let html = "";
+  data.forEach(p => {
+    html += `<p>Anonymous: ${p.text}</p>`;
+  });
+
+  document.getElementById("posts").innerHTML = html;
+}
+
+load();
+</script>
+
+</body>
+</html>

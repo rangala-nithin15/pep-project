@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="navbar">
+  <h2>st.josephs</h2>
+
+  <div class="nav-links">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="resources.html">Resources</a>
+    <a href="confidence.html">Confidence</a>
+    <a href="chat.html">Chat</a>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+<div class="container">
+  <h2>Anonymous Chat</h2>
+
+  <div id="messages"></div>
+
+  <input id="msg">
+  <button onclick="send()">Send</button>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+const socket = io("http://localhost:5000");
+
+function send() {
+  socket.emit("sendMessage", msg.value);
+}
+
+socket.on("message", data => {
+  const div = document.createElement("div");
+  div.innerText = data.user + ": " + data.text;
+  document.getElementById("messages").appendChild(div);
+});
+</script>
+
+</body>
+</html>

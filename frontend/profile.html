@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>st.josephs</h2>
+
+  <div class="nav-links">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="resources.html">Resources</a>
+    <a href="confidence.html">Confidence</a>
+    <a href="chat.html">Chat</a>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <h2>My Profile</h2>
+
+  <div class="card">
+    <p><b>Name:</b> <span id="name"></span></p>
+    <p><b>Email:</b> <span id="email"></span></p>
+    <p><b>Role:</b> <span id="role"></span></p>
+  </div>
+
+</div>
+
+<script>
+const API = "http://localhost:5000/api";
+
+async function loadProfile() {
+  const id = localStorage.getItem("userId");
+
+  const res = await fetch(API + "/users/" + id);
+  const user = await res.json();
+
+  document.getElementById("name").innerText = user.name;
+  document.getElementById("email").innerText = user.email;
+  document.getElementById("role").innerText = user.role;
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>

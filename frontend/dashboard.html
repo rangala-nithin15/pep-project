@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 🔹 NAVBAR -->
+<div class="navbar">
+  <h2>st.josephs</h2>
+
+  <div class="nav-links">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="resources.html">Resources</a>
+    <a href="confidence.html">Confidence</a>
+    <a href="chat.html">Chat</a>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- 🔹 MAIN CONTENT -->
+<div class="container">
+
+  <h2>Welcome, <span id="username"></span></h2>
+  <p>Role: <span id="role"></span></p>
+
+  <!-- 🔹 STATS -->
+  <div class="grid">
+    <div class="card">Files: <span id="fileCount">0</span></div>
+    <div class="card">Meetups: <span id="meetupCount">0</span></div>
+  </div>
+
+  <!-- 🔹 ALUMNI SECTION -->
+  <div id="alumniSection" style="display:none;">
+
+    <div class="card">
+      <h3>Upload File</h3>
+
+      <input type="text" id="title" placeholder="File Title">
+      <input type="file" id="file">
+      <button onclick="uploadFile()">Upload</button>
+    </div>
+
+    <div class="card">
+      <h3>Create Meetup</h3>
+
+      <input id="mTitle" placeholder="Title">
+      <input id="mDate" type="date">
+      <input id="mTime" type="time">
+      <input id="mLink" placeholder="Meeting Link">
+
+      <button onclick="createMeetup()">Create</button>
+    </div>
+
+  </div>
+
+  <!-- 🔹 STUDENT SECTION -->
+  <div id="studentSection" style="display:none;">
+
+    <div class="card">
+      <h3>Available Files</h3>
+      <ul id="fileList"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Meetups</h3>
+      <ul id="meetupList"></ul>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
